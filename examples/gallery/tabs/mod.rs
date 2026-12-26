@@ -33,7 +33,7 @@ pub(super) struct GalleryExample {
 }
 
 impl GalleryExample {
-    fn new<Root: AsElement>(label: &'static str, component: impl Component<Root>) -> Self {
+    pub(super) fn new<Root: AsElement>(label: &'static str, component: impl Component<Root>) -> Self {
         Self::section(label, component.mount())
     }
 
@@ -60,9 +60,8 @@ fn title(label: &str) -> Text {
     Text::h1(label).margin(px(0), px(0), px(5), px(0))
 }
 
-pub(super) fn examples(studio: ThemingDemo) -> Vec<GalleryExample> {
-    vec![
-        GalleryExample::new("Theming", studio),
+pub(super) fn examples() -> impl IntoIterator<Item = GalleryExample> {
+    [
         GalleryExample::new("Animations", animations::AnimationsDemo),
         GalleryExample::titled("Audio", audio::AudioDemo),
         GalleryExample::titled("Video", video::VideoDemo),

@@ -106,8 +106,11 @@ fn sidebar() -> Container {
 }
 
 fn gallery() -> Container {
-    let studio = ThemingDemo::new();
-    gallery_layout(studio.header("Craft Gallery"), tabs::examples(studio))
+    let theming = ThemingDemo::new();
+    let header = theming.header("Craft Gallery");
+    let mut examples = vec![GalleryExample::new("Theming", theming)];
+    examples.extend(tabs::examples());
+    gallery_layout(header, examples)
 }
 
 fn gallery_layout(header: Container, examples: Vec<GalleryExample>) -> Container {
