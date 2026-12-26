@@ -54,11 +54,9 @@ impl Component<Container> for Navigation {
     type Message = Option<DynElement>;
 
     fn view(&self) -> Container {
-        // Listen on the sidebar so the buttons held by this component don't own its callback.
         let sidebar = sidebar().on_click(|event| {
             let sidebar = event.current_target();
             let mut target = event.target();
-            // A click on a label starts at the text inside the button.
             while target != sidebar {
                 let parent = target.get_parent().ok()?;
                 if parent == sidebar {
